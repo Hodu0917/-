@@ -1,0 +1,530 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#e8e8e8;
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    height:90%;
+    background:white;
+    border:2px solid #555;
+    border-radius:30px;
+    position:relative;
+}
+
+/* 상단 버튼 */
+.top-buttons{
+    position:absolute;
+    top:25px;
+    left:30px;
+    display:flex;
+    gap:12px;
+}
+
+.white-btn{
+    width:140px;
+    height:42px;
+    border:2px solid #333;
+    border-radius:999px;
+    background:white;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+#signup-btn{
+    position:absolute;
+    left:160px;
+    top:0;
+    transition:0.15s linear;
+}
+
+.support-btn{
+    position:absolute;
+    top:25px;
+    right:30px;
+    width:130px;
+    height:42px;
+    border:none;
+    border-radius:999px;
+    background:black;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* 중앙 */
+.hero{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:clamp(100px,10vw,180px);
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.hero h2{
+    margin-top:120px;
+    font-size:24px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* 푸터 */
+footer{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+}
+
+.footer-links{
+    display:flex;
+    gap:25px;
+    justify-content:center;
+    margin-bottom:12px;
+}
+
+.footer-links a{
+    color:#666;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.footer-links a:hover{
+    color:black;
+}
+
+footer span{
+    color:#888;
+    font-size:13px;
+}
+
+#loading-spinner{
+    display:none;
+    width:50px;
+    height:50px;
+    border:5px solid #ddd;
+    border-top:5px solid black;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+}
+
+/* 샷건 모드 */
+body.shotgun-mode{
+    cursor:url("shotgun.png") 16 16, auto;
+}
+
+.bullet-hole{
+    position:fixed;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:black;
+    transform:translate(-50%, -50%);
+    pointer-events:none;
+    z-index:9999;
+}
+
+/* 다크모드 버튼 및 모달 */
+#darkmode-btn{
+    position:absolute;
+    bottom:80px;
+    right:30px;
+    width:130px;
+    height:42px;
+    border:none;
+    border-radius:999px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+}
+
+.dark-mode{
+    background:#111;
+    color:white;
+    transition:2s;
+}
+
+.dark-mode .container{
+    background:#222;
+    color:white;
+    transition:2s;
+}
+
+.dark-mode a{
+    color:#ddd;
+}
+
+#clock-modal{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:500px;
+    background:white;
+    padding:30px;
+    border:3px solid black;
+    border-radius:20px;
+    z-index:99999;
+    text-align:center;
+}
+
+#clock-modal svg {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.dark-mode #clock-modal {
+    background: #222;
+    color: white;
+    border-color: white;
+}
+
+.dark-mode #clock-modal circle:first-child {
+    fill: #333;
+    stroke: white;
+}
+
+.dark-mode #clock-modal #ticks {
+    stroke: white;
+}
+
+.dark-mode #clock-modal #hour-hand {
+    stroke: white;
+}
+
+/* ========================================================
+   🔐 회원가입 모달 공통 레이아웃
+======================================================== */
+#signup-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 540px; 
+    background: white;
+    padding: 30px;
+    border: 3px solid black;
+    border-radius: 20px;
+    z-index: 99999;
+    text-align: center;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f5f5f5;
+    cursor: default;
+    outline: none;
+}
+
+.input-group input.active {
+    border: 2px solid #3366ff;
+    background: white;
+}
+
+#qwerty-keyboard {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    margin-top: 15px;
+    background: #eee;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.qwerty-key {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid #ccc;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: top 0.25s ease, left 0.25s ease;
+    user-select: none;
+}
+
+.qwerty-key:active {
+    background: #ddd;
+}
+
+/* 📜 2단계: 약관 박스 */
+#terms-box {
+    width: 100%;
+    height: 250px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+    padding: 15px;
+    overflow-y: scroll;
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #333;
+    white-space: pre-line;
+}
+
+#signup-modal button {
+    margin: 5px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* 🔌 3단계: 8x8 발전기 연결 퍼즐 */
+#puzzle-grid {
+    position: relative;
+    width: 480px;
+    height: 480px;
+    margin: 0 auto;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.puzzle-cell {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    z-index: 2;
+}
+
+.puzzle-cell.selected {
+    box-shadow: 0 0 0 3px white;
+    transform: scale(1.08);
+}
+
+.puzzle-cell.matched {
+    opacity: 0.35;
+    cursor: default;
+}
+
+#puzzle-grid svg.puzzle-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 🧍 4단계: "당신은 사람입니까?" 이미지 퀴즈 */
+#imagequiz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 480px;
+    margin: 0 auto;
+}
+
+.iq-tile {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border: 3px solid #999;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #cfe8f5;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.iq-tile.selected {
+    border-color: #2255ee;
+    box-shadow: 0 0 0 3px rgba(34,85,238,0.4);
+}
+
+.iq-tile svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ⚡ 5단계: 반응속도 테스트 */
+#reaction-test-box {
+    width: 480px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#reaction-zone {
+    width: 100%;
+    height: 220px;
+    margin-top: 15px;
+    border-radius: 12px;
+    background: #555;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s;
+}
+
+#reaction-zone.waiting {
+    background: #c0392b;
+}
+
+#reaction-zone.go {
+    background: #27ae60;
+}
+
+#reaction-zone.too-soon {
+    background: #e67e22;
+}
+
+/* 다크모드 전용 예외 스위칭 스타일 */
+.dark-mode #signup-modal {
+    background: #222;
+    color: white;
+    border-color: white;
+}
+
+.dark-mode .qwerty-key {
+    background: #333;
+    color: white;
+    border-color: #555;
+}
+
+.dark-mode #qwerty-keyboard {
+    background: #111;
+}
+
+.dark-mode .input-group input {
+    background: #333;
+    color: white;
+    border-color: #555;
+}
+
+.dark-mode .input-group input.active {
+    background: #444;
+    border-color: #3366ff;
+}
+
+.dark-mode #terms-box {
+    background: #2b2b2b;
+    color: #ddd;
+    border-color: #555;
+}
+
+.dark-mode #puzzle-grid {
+    background: #000;
+}
+
+.dark-mode .iq-tile {
+    border-color: #555;
+}
+
+.dark-mode #reaction-zone {
+    background: #333;
+}
+
+.dark-mode #signup-modal p {
+    color: #bbb !important;
+}
+
+/* ABOUT 모달 스타일 */
+#about-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    background: white;
+    padding: 30px;
+    border: 3px solid black;
+    border-radius: 20px;
+    z-index: 99999;
+    text-align: center;
+}
+
+.about-content {
+    margin: 20px 0;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.about-content ul {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+#about-close {
+    margin-top: 15px;
+    padding: 10px 25px;
+    font-size: 14px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ABOUT 모달 다크모드 대응 */
+.dark-mode #about-modal {
+    background: #222;
+    color: white;
+    border-color: white;
+}
+
+.dark-mode .about-content {
+    color: #ddd;
+}
